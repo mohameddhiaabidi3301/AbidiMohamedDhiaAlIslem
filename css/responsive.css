@@ -1,0 +1,148 @@
+/* Responsive breakpoints and prefers-reduced-motion accessibility rules */
+
+@media (min-width: 768px) {
+    .nav-container {
+        padding: 1.5rem 2rem;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        max-width: none;
+    }
+
+    .nav-links {
+        gap: 2rem;
+    }
+
+    .nav-link {
+        font-size: 1rem;
+    }
+
+    .hero {
+        padding: 10rem 2rem 2rem;
+    }
+
+    .body-integration {
+        height: 55vh;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    section {
+        padding: 6rem 2rem;
+    }
+
+    .terminal-container {
+        width: 500px;
+        right: 2rem;
+        bottom: 2rem;
+    }
+
+    .hero-subtitle {
+        padding: 0;
+    }
+
+    .project-grid,
+    .experience-grid {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        padding: 12rem 2rem 2rem;
+    }
+
+    .body-integration {
+        height: 60vh;
+    }
+
+    section {
+        padding: 8rem 2rem;
+    }
+
+    .project-grid,
+    .experience-grid {
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--dark-bg);
+        flex-direction: column;
+        padding: 6rem 2rem 2rem;
+        text-align: left;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        z-index: 1002;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+        z-index: 1003;
+    }
+
+    .name-row {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .body-integration {
+        height: 40vh;
+    }
+
+    .theme-toggle {
+        top: 1rem;
+        right: 4rem;
+    }
+
+    .project-grid,
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-modal-content {
+        padding: 1.5rem;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .body-image,
+    .body-glow,
+    .body-particle {
+        animation: none !important;
+    }
+
+    .body-image {
+        transform: scale(1.2);
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+

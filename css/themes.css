@@ -1,0 +1,142 @@
+/* Theme overrides: dark theme is default via base.css; light theme applies via body.light-theme */
+
+body.light-theme {
+    --primary-blue: #0066cc;
+    --accent-blue: #0077e6;
+    --dark-blue: #003366;
+    --light-blue: #3399ff;
+    --dark-bg: #f4f7fb;
+    --dark-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --success-green: #008a46;
+    --error-red: #cc1f1f;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+}
+
+body.light-theme .nav-container::before {
+    background: rgba(244, 247, 251, 0.92);
+    border-bottom: 1px solid rgba(0, 102, 204, 0.12);
+}
+
+body.light-theme .nav-container.scrolled {
+    box-shadow: 0 5px 20px rgba(0, 51, 102, 0.08);
+}
+
+body.light-theme .nav-container.scrolled::before {
+    background: rgba(244, 247, 251, 0.98);
+}
+
+@media (max-width: 767px) {
+    body.light-theme .nav-links {
+        background: #ffffff;
+        box-shadow: -5px 0 15px rgba(0, 51, 102, 0.12);
+    }
+}
+
+body.light-theme .skills-modal {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+body.light-theme .skills-modal-content {
+    background: #ffffff;
+    border-color: rgba(0, 102, 204, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 51, 102, 0.15);
+}
+
+body.light-theme .skill-item-simple {
+    background: #f8fafc;
+    border-color: rgba(0, 102, 204, 0.15);
+}
+
+body.light-theme .skill-item,
+body.light-theme .stat-item,
+body.light-theme .badge,
+body.light-theme .project-card,
+body.light-theme .experience-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 102, 204, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 51, 102, 0.08);
+}
+
+body.light-theme .project-features {
+    border-top-color: rgba(0, 102, 204, 0.12);
+}
+
+body.light-theme .project-tab {
+    border-color: #94a3b8;
+    color: var(--text-secondary);
+}
+
+body.light-theme .project-tab.active,
+body.light-theme .project-tab:hover {
+    color: #ffffff;
+    border-color: var(--accent-blue);
+}
+
+body.light-theme .cta-button:hover,
+body.light-theme .submit-btn:hover,
+body.light-theme .project-link:hover,
+body.light-theme .theme-toggle:hover,
+body.light-theme .back-to-top:hover {
+    color: #ffffff;
+}
+
+body.light-theme .status-completed {
+    background: rgba(0, 170, 85, 0.12);
+    color: #007a3d;
+    border-color: rgba(0, 170, 85, 0.35);
+}
+
+body.light-theme .form-input,
+body.light-theme .form-textarea {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: var(--text-primary);
+}
+
+body.light-theme .form-message.success {
+    background: rgba(0, 170, 85, 0.12);
+    color: #007a3d;
+    border-color: rgba(0, 170, 85, 0.35);
+}
+
+body.light-theme footer {
+    background: #e9eff7;
+    border-top: 1px solid rgba(0, 102, 204, 0.12);
+}
+
+body.light-theme .terminal-container {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: var(--primary-blue);
+    box-shadow: 0 8px 25px rgba(0, 51, 102, 0.15);
+}
+
+body.light-theme .terminal-header {
+    background: #e9eff7;
+    border-bottom-color: #cbd5e1;
+}
+
+body.light-theme .terminal-body,
+body.light-theme .terminal-input {
+    color: var(--text-primary);
+}
+
+body.light-theme .loading-screen {
+    background: #f4f7fb;
+}
+
+body.light-theme .loading-bar {
+    background: rgba(0, 102, 204, 0.15);
+}
+
+body.light-theme .theme-toggle,
+body.light-theme .back-to-top {
+    background: #ffffff;
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+    background: #f4f7fb;
+}
+

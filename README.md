@@ -8,9 +8,9 @@ Personal portfolio website built for the Web Development Intern challenge, showc
 
 ## Technologies Used
 
-- **HTML5** — Semantic structure and accessible landmarks
-- **CSS3** — Custom dark/light themes, responsive Grid/Flexbox layouts, animations, and `prefers-reduced-motion` support
-- **JavaScript (ES6+)** — Interactive tabs, skills modal, terminal widget, theme persistence, form validation, and async API fetching
+- **HTML5** — Semantic markup and accessible landmarks
+- **CSS3** — Modular stylesheets for dark/light themes, responsive Grid/Flexbox layouts, animations, and `prefers-reduced-motion` support
+- **JavaScript (ES6+)** — Modular vanilla JS with DOM rendering via `createElement`/`textContent`, interactive tabs, skills modal, terminal widget, theme persistence, form validation, and async API fetching
 - **Three.js** — Interactive 3D particle background
 - **GSAP & ScrollTrigger** — Scroll-triggered section and card reveal animations
 - **EmailJS** — Client-side contact form delivery with validation and status feedback
@@ -18,14 +18,46 @@ Personal portfolio website built for the Web Development Intern challenge, showc
 
 ## Features
 
-- Responsive layout tested across mobile (`375px`), tablet (`768px`), and desktop (`1280px`) viewports
+- Responsive layout across mobile (`375px`), tablet (`768px`), and desktop (`1280px`) viewports
 - Dark mode (default) and Light mode toggle with `localStorage` persistence
 - Interactive project category filter tabs (`All Projects`, `AI & Security`, `Web & Apps`, `Tools`) showcasing 7 featured projects (`llm-network-anomaly-detection`, `security-analysis-agent`, `pitch-deck-evaluator`, `weather-app`, `sakan-tn-app`, `JavaChess`, `YEGen`)
 - Dynamic **Latest on GitHub** repository feed (skipping forks and already-featured projects) with loading and error states
 - Dedicated **Experience & Activities** section highlighting internships (2023–2025) and UniThink Club leadership (2021–2023)
 - Interactive **Technical Skills** modal and **Terminal** widget (`about`, `projects`, `skills`, `experience`, `contact`, `clear`)
 - Contact form with client-side validation, EmailJS integration, and success/error feedback
-- Accessibility support including keyboard focus indicators, descriptive `alt` attributes, and `prefers-reduced-motion` handling
+- Accessibility support including keyboard focus indicators, descriptive `alt` attributes, ARIA attributes, and `prefers-reduced-motion` handling
+
+## Project Structure
+
+```text
+/
+├── index.html
+├── README.md
+├── .gitignore
+├── assets/
+│   └── images/
+│       └── profile.png
+├── css/
+│   ├── base.css
+│   ├── themes.css
+│   ├── components.css
+│   ├── sections.css
+│   └── responsive.css
+└── js/
+    ├── config.js
+    ├── data.js
+    ├── loader.js
+    ├── theme.js
+    ├── background.js
+    ├── animations.js
+    ├── navigation.js
+    ├── skills-modal.js
+    ├── projects.js
+    ├── github.js
+    ├── terminal.js
+    ├── contact.js
+    └── main.js
+```
 
 ## Setup Instructions
 
@@ -37,6 +69,8 @@ Personal portfolio website built for the Web Development Intern challenge, showc
 2. Open `index.html` directly in your browser, or serve the directory locally:
    ```bash
    npx serve .
+   # or
+   python3 -m http.server 8000
    ```
 
 ## Screenshots
