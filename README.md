@@ -20,9 +20,9 @@ Personal portfolio website built for the Web Development Intern challenge, showc
 
 - Responsive layout tested across mobile (`375px`), tablet (`768px`), and desktop (`1280px`) viewports
 - Dark mode (default) and Light mode toggle with `localStorage` persistence
-- Interactive project category filter tabs (`All Projects`, `AI & Security`)
-- Dynamic **Latest on GitHub** repository feed with loading and error states
-- Dedicated **Experience** section highlighting internships (2023–2026)
+- Interactive project category filter tabs (`All Projects`, `AI & Security`, `Web & Apps`, `Tools`) showcasing 7 featured projects (`llm-network-anomaly-detection`, `security-analysis-agent`, `pitch-deck-evaluator`, `weather-app`, `sakan-tn-app`, `JavaChess`, `YEGen`)
+- Dynamic **Latest on GitHub** repository feed (skipping forks and already-featured projects) with loading and error states
+- Dedicated **Experience & Activities** section highlighting internships (2023–2025) and UniThink Club leadership (2021–2023)
 - Interactive **Technical Skills** modal and **Terminal** widget (`about`, `projects`, `skills`, `experience`, `contact`, `clear`)
 - Contact form with client-side validation, EmailJS integration, and success/error feedback
 - Accessibility support including keyboard focus indicators, descriptive `alt` attributes, and `prefers-reduced-motion` handling
