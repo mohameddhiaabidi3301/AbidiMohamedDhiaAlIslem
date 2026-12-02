@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABIDI MOHAMED DHIA AL ISLEM | Professional Portfolio</title>
+    <meta name="description" content="Portfolio of Mohamed Dhia Al Islem Abidi — Computer Engineering student specializing in Generative AI, cybersecurity, agentic systems, MLOps, and network engineering.">
+    <title>Mohamed Dhia Al Islem Abidi | AI & Cybersecurity Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Oxanium:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -76,6 +77,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
             background: rgba(10, 10, 10, 0.9);
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
@@ -83,8 +92,11 @@
 
         .nav-container.scrolled {
             padding: 0.7rem 1rem;
-            background: rgba(10, 10, 10, 0.95);
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container.scrolled::before {
+            background: rgba(10, 10, 10, 0.95);
         }
 
         .logo {
@@ -1215,74 +1227,110 @@
             font-size: 0.9rem;
         }
 
-        /* Testimonials */
-        .testimonials-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
+        /* Latest on GitHub Block */
+        .github-repos-block {
+            margin-top: 4rem;
         }
 
-        .testimonial-slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 2rem;
-            padding: 1rem 0;
-            scrollbar-width: none;
-        }
-
-        .testimonial-slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .testimonial-card {
-            min-width: 300px;
-            background: var(--dark-card);
-            padding: 2rem;
-            border-radius: 10px;
-            scroll-snap-align: start;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .testimonial-card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 0 5px 15px rgba(0, 153, 255, 0.2);
-        }
-
-        .testimonial-text {
-            font-style: italic;
+        .github-repos-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            text-align: center;
             margin-bottom: 1.5rem;
-            color: var(--text-secondary);
+            color: var(--text-primary);
         }
 
-        .testimonial-author {
+        .github-repos-status {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .github-repos-status.error {
+            color: var(--error-red);
+        }
+
+        /* Experience Section */
+        .experience-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 1.8rem;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 30px rgba(0, 153, 255, 0.25);
+        }
+
+        .experience-header {
             display: flex;
-            align-items: center;
+            justify-content: space-between;
+            align-items: flex-start;
             gap: 1rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
         }
 
-        .author-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
+        .experience-role {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
         }
 
-        .author-info h4 {
-            font-family: 'Inter', sans-serif;
-            margin-bottom: 0.2rem;
-        }
-
-        .author-info p {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-secondary);
+        .experience-period {
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 153, 255, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(0, 153, 255, 0.3);
+            border-radius: 20px;
             font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .experience-company {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .experience-details {
+            list-style: none;
+        }
+
+        .experience-details li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .experience-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
         }
 
         /* Responsive */
@@ -1331,7 +1379,8 @@
                 padding: 0;
             }
 
-            .project-grid {
+            .project-grid,
+            .experience-grid {
                 grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             }
 
@@ -1353,7 +1402,8 @@
                 padding: 8rem 2rem;
             }
 
-            .project-grid {
+            .project-grid,
+            .experience-grid {
                 grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
             }
         }
@@ -1372,6 +1422,7 @@
                 text-align: left;
                 transition: right 0.3s ease;
                 box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+                z-index: 1002;
             }
 
             .nav-links.active {
@@ -1380,6 +1431,7 @@
 
             .nav-toggle {
                 display: block;
+                z-index: 1003;
             }
 
             .name-row {
@@ -1396,7 +1448,8 @@
                 right: 4rem;
             }
 
-            .project-grid {
+            .project-grid,
+            .experience-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1422,6 +1475,186 @@
         ::-webkit-scrollbar-thumb:hover {
             background: var(--primary-blue);
         }
+
+        /* Keyboard Focus Styles */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 3px;
+        }
+
+        .form-input:focus-visible,
+        .form-textarea:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 0;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --primary-blue: #0066cc;
+            --accent-blue: #0077e6;
+            --dark-blue: #003366;
+            --light-blue: #3399ff;
+            --dark-bg: #f4f7fb;
+            --dark-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --success-green: #008a46;
+            --error-red: #cc1f1f;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .nav-container::before {
+            background: rgba(244, 247, 251, 0.92);
+            border-bottom: 1px solid rgba(0, 102, 204, 0.12);
+        }
+
+        body.light-theme .nav-container.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 51, 102, 0.08);
+        }
+
+        body.light-theme .nav-container.scrolled::before {
+            background: rgba(244, 247, 251, 0.98);
+        }
+
+        @media (max-width: 767px) {
+            body.light-theme .nav-links {
+                background: #ffffff;
+                box-shadow: -5px 0 15px rgba(0, 51, 102, 0.12);
+            }
+        }
+
+        body.light-theme .skills-modal {
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        body.light-theme .skills-modal-content {
+            background: #ffffff;
+            border-color: rgba(0, 102, 204, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.15);
+        }
+
+        body.light-theme .skill-item-simple {
+            background: #f8fafc;
+            border-color: rgba(0, 102, 204, 0.15);
+        }
+
+        body.light-theme .skill-item,
+        body.light-theme .stat-item,
+        body.light-theme .badge,
+        body.light-theme .project-card,
+        body.light-theme .experience-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 102, 204, 0.15);
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.08);
+        }
+
+        body.light-theme .project-features {
+            border-top-color: rgba(0, 102, 204, 0.12);
+        }
+
+        body.light-theme .project-tab {
+            border-color: #94a3b8;
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .project-tab.active,
+        body.light-theme .project-tab:hover {
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        body.light-theme .cta-button:hover,
+        body.light-theme .submit-btn:hover,
+        body.light-theme .project-link:hover,
+        body.light-theme .theme-toggle:hover,
+        body.light-theme .back-to-top:hover {
+            color: #ffffff;
+        }
+
+        body.light-theme .status-completed {
+            background: rgba(0, 170, 85, 0.12);
+            color: #007a3d;
+            border-color: rgba(0, 170, 85, 0.35);
+        }
+
+        body.light-theme .form-input,
+        body.light-theme .form-textarea {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: var(--text-primary);
+        }
+
+        body.light-theme .form-message.success {
+            background: rgba(0, 170, 85, 0.12);
+            color: #007a3d;
+            border-color: rgba(0, 170, 85, 0.35);
+        }
+
+        body.light-theme footer {
+            background: #e9eff7;
+            border-top: 1px solid rgba(0, 102, 204, 0.12);
+        }
+
+        body.light-theme .terminal-container {
+            background: rgba(255, 255, 255, 0.97);
+            border-color: var(--primary-blue);
+            box-shadow: 0 8px 25px rgba(0, 51, 102, 0.15);
+        }
+
+        body.light-theme .terminal-header {
+            background: #e9eff7;
+            border-bottom-color: #cbd5e1;
+        }
+
+        body.light-theme .terminal-body,
+        body.light-theme .terminal-input {
+            color: var(--text-primary);
+        }
+
+        body.light-theme .loading-screen {
+            background: #f4f7fb;
+        }
+
+        body.light-theme .loading-bar {
+            background: rgba(0, 102, 204, 0.15);
+        }
+
+        body.light-theme .theme-toggle,
+        body.light-theme .back-to-top {
+            background: #ffffff;
+        }
+
+        body.light-theme ::-webkit-scrollbar-track {
+            background: #f4f7fb;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .body-image,
+            .body-glow,
+            .body-particle {
+                animation: none !important;
+            }
+
+            .body-image {
+                transform: scale(1.2);
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1437,143 +1670,132 @@
     <canvas id="background-canvas"></canvas>
 
     <!-- Theme Toggle -->
-    <div class="theme-toggle" id="theme-toggle">
-        <i class="fas fa-moon"></i>
-    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
 
     <!-- Back to Top Button -->
-    <div class="back-to-top" id="back-to-top">
-        <i class="fas fa-arrow-up"></i>
-    </div>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <!-- Skills Modal - Simplified -->
-    <div class="skills-modal" id="skills-modal">
+    <div class="skills-modal" id="skills-modal" role="dialog" aria-modal="true" aria-labelledby="skills-modal-title">
         <div class="skills-modal-content">
-            <button class="skills-modal-close" id="skills-modal-close">
-                <i class="fas fa-times"></i>
+            <button type="button" class="skills-modal-close" id="skills-modal-close" aria-label="Close skills modal">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <h2 class="skills-modal-title">Technical Skills</h2>
+            <h2 class="skills-modal-title" id="skills-modal-title">Technical Skills</h2>
             
             <div class="skills-grid">
-                <!-- Frontend Skills -->
+                <!-- AI & ML -->
                 <div class="skill-item-simple">
-                    <i class="fab fa-react skill-icon-simple"></i>
-                    <div class="skill-name-simple">React.js</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fas fa-fire skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">PyTorch</div>
+                    <div class="skill-level-simple">AI &amp; ML</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fab fa-vuejs skill-icon-simple"></i>
-                    <div class="skill-name-simple">Vue.js</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fas fa-brain skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">TensorFlow</div>
+                    <div class="skill-level-simple">AI &amp; ML</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fab fa-angular skill-icon-simple"></i>
-                    <div class="skill-name-simple">Angular</div>
-                    <div class="skill-level-simple">Intermediate</div>
+                    <i class="fas fa-chart-bar skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Scikit-learn</div>
+                    <div class="skill-level-simple">AI &amp; ML</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fab fa-js skill-icon-simple"></i>
-                    <div class="skill-name-simple">JavaScript</div>
-                    <div class="skill-level-simple">Expert</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-js skill-icon-simple"></i>
-                    <div class="skill-name-simple">TypeScript</div>
-                    <div class="skill-level-simple">Advanced</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-html5 skill-icon-simple"></i>
-                    <div class="skill-name-simple">HTML5</div>
-                    <div class="skill-level-simple">Expert</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-css3-alt skill-icon-simple"></i>
-                    <div class="skill-name-simple">CSS3</div>
-                    <div class="skill-level-simple">Expert</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-sass skill-icon-simple"></i>
-                    <div class="skill-name-simple">SASS</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fas fa-robot skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">HuggingFace</div>
+                    <div class="skill-level-simple">AI &amp; ML</div>
                 </div>
 
-                <!-- Backend Skills -->
+                <!-- Agentic & MLOps -->
                 <div class="skill-item-simple">
-                    <i class="fab fa-node-js skill-icon-simple"></i>
-                    <div class="skill-name-simple">Node.js</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fas fa-link skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">LangChain</div>
+                    <div class="skill-level-simple">Agentic &amp; MLOps</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fab fa-python skill-icon-simple"></i>
-                    <div class="skill-name-simple">Python</div>
-                    <div class="skill-level-simple">Advanced</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-java skill-icon-simple"></i>
-                    <div class="skill-name-simple">Java</div>
-                    <div class="skill-level-simple">Intermediate</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fas fa-database skill-icon-simple"></i>
-                    <div class="skill-name-simple">SQL</div>
-                    <div class="skill-level-simple">Advanced</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fas fa-database skill-icon-simple"></i>
-                    <div class="skill-name-simple">MongoDB</div>
-                    <div class="skill-level-simple">Intermediate</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fas fa-server skill-icon-simple"></i>
-                    <div class="skill-name-simple">REST APIs</div>
-                    <div class="skill-level-simple">Expert</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fas fa-server skill-icon-simple"></i>
-                    <div class="skill-name-simple">GraphQL</div>
-                    <div class="skill-level-simple">Intermediate</div>
+                    <i class="fas fa-diagram-project skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">MLflow</div>
+                    <div class="skill-level-simple">Agentic &amp; MLOps</div>
                 </div>
 
                 <!-- DevOps & Cloud -->
                 <div class="skill-item-simple">
-                    <i class="fab fa-aws skill-icon-simple"></i>
-                    <div class="skill-name-simple">AWS</div>
-                    <div class="skill-level-simple">Advanced</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-microsoft skill-icon-simple"></i>
-                    <div class="skill-name-simple">Azure</div>
-                    <div class="skill-level-simple">Intermediate</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-google skill-icon-simple"></i>
-                    <div class="skill-name-simple">Google Cloud</div>
-                    <div class="skill-level-simple">Intermediate</div>
-                </div>
-                <div class="skill-item-simple">
-                    <i class="fab fa-docker skill-icon-simple"></i>
+                    <i class="fab fa-docker skill-icon-simple" aria-hidden="true"></i>
                     <div class="skill-name-simple">Docker</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <div class="skill-level-simple">DevOps &amp; Cloud</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fas fa-cubes skill-icon-simple"></i>
+                    <i class="fas fa-cubes skill-icon-simple" aria-hidden="true"></i>
                     <div class="skill-name-simple">Kubernetes</div>
-                    <div class="skill-level-simple">Intermediate</div>
+                    <div class="skill-level-simple">DevOps &amp; Cloud</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fas fa-code-branch skill-icon-simple"></i>
-                    <div class="skill-name-simple">CI/CD</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fab fa-git-alt skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Git &amp; CI/CD</div>
+                    <div class="skill-level-simple">DevOps &amp; Cloud</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fas fa-terminal skill-icon-simple"></i>
-                    <div class="skill-name-simple">Linux</div>
-                    <div class="skill-level-simple">Advanced</div>
+                    <i class="fas fa-cloud skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">AWS / GCP</div>
+                    <div class="skill-level-simple">DevOps &amp; Cloud</div>
+                </div>
+
+                <!-- Development -->
+                <div class="skill-item-simple">
+                    <i class="fab fa-python skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Python</div>
+                    <div class="skill-level-simple">Development</div>
                 </div>
                 <div class="skill-item-simple">
-                    <i class="fab fa-git-alt skill-icon-simple"></i>
-                    <div class="skill-name-simple">Git</div>
-                    <div class="skill-level-simple">Expert</div>
+                    <i class="fab fa-linux skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Linux &amp; Bash</div>
+                    <div class="skill-level-simple">Development</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fab fa-node-js skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Node.js</div>
+                    <div class="skill-level-simple">Development</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fab fa-js skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">JavaScript</div>
+                    <div class="skill-level-simple">Development</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fas fa-server skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">REST APIs</div>
+                    <div class="skill-level-simple">Development</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fas fa-database skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">SQL / NoSQL</div>
+                    <div class="skill-level-simple">Development</div>
+                </div>
+
+                <!-- Networks & Security -->
+                <div class="skill-item-simple">
+                    <i class="fas fa-network-wired skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">Cisco CCNA</div>
+                    <div class="skill-level-simple">Networks &amp; Security</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fas fa-route skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">MPLS / BGP</div>
+                    <div class="skill-level-simple">Networks &amp; Security</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fas fa-shield-halved skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">VPN &amp; Firewalls</div>
+                    <div class="skill-level-simple">Networks &amp; Security</div>
+                </div>
+                <div class="skill-item-simple">
+                    <i class="fas fa-user-shield skill-icon-simple" aria-hidden="true"></i>
+                    <div class="skill-name-simple">IDS / IPS</div>
+                    <div class="skill-level-simple">Networks &amp; Security</div>
                 </div>
             </div>
         </div>
@@ -1585,10 +1807,11 @@
         <div class="nav-links">
             <a href="#about" class="nav-link">About</a>
             <a href="#projects" class="nav-link">Projects</a>
-            <a class="nav-link" id="skills-nav-link">Skills</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#skills" class="nav-link" id="skills-nav-link">Skills</a>
             <a href="#contact" class="nav-link">Contact</a>
         </div>
-        <button class="nav-toggle">☰</button>
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation menu">☰</button>
     </nav>
 
     <!-- Hero Section -->
@@ -1612,31 +1835,31 @@
             <div class="body-integration">
                 <div class="body-container">
                     <div class="body-glow"></div>
-                    <img src="https://i.ibb.co/N6cYbsjF/dhaw-electro-X-Design.png" alt="ABIDI MOHAMED DHIA AL ISLEM" class="body-image">
+                    <img src="profile.png" alt="Portrait of Mohamed Dhia Al Islem Abidi, AI and Cybersecurity Engineer" class="body-image" id="hero-profile-img" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22><defs><radialGradient id=%22g%22 cx=%2250%25%22 cy=%2250%25%22 r=%2250%25%22><stop offset=%220%25%22 stop-color=%22%230099ff%22 stop-opacity=%220.35%22/><stop offset=%22100%25%22 stop-color=%22%23003366%22 stop-opacity=%220.05%22/></radialGradient></defs><circle cx=%22120%22 cy=%22120%22 r=%22110%22 fill=%22url(%23g)%22 stroke=%22%230099ff%22 stroke-width=%222%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2366ccff%22 font-family=%22sans-serif%22 font-size=%2252%22 font-weight=%22bold%22>MDA</text></svg>';">
                     <div class="body-particles" id="body-particles"></div>
                 </div>
             </div>
             
             <!-- Text Content - Below Image -->
             <div class="text-content">
-                <div class="name-subtitle">Full Stack Developer & DevOps Specialist</div>
-                <p class="hero-subtitle">Creating innovative digital solutions with cutting-edge technology and professional expertise</p>
+                <div class="name-subtitle">AI &amp; Cybersecurity Engineer</div>
+                <p class="hero-subtitle">Computer engineering student at the National School of Engineers of Carthage, building AI-driven security systems and agentic tools.</p>
                 <a href="#projects" class="cta-button">View My Work</a>
             </div>
 
             <!-- Achievement Badges -->
             <div class="achievement-badges">
                 <div class="badge">
-                    <i class="fas fa-code"></i>
-                    <span>5+ Years Experience</span>
+                    <i class="fas fa-code" aria-hidden="true"></i>
+                    <span>4 Internships (2023-2026)</span>
                 </div>
                 <div class="badge">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>50+ Projects Completed</span>
+                    <i class="fas fa-project-diagram" aria-hidden="true"></i>
+                    <span>92% Threat Detection Accuracy</span>
                 </div>
                 <div class="badge">
-                    <i class="fas fa-award"></i>
-                    <span>Professional Excellence</span>
+                    <i class="fas fa-award" aria-hidden="true"></i>
+                    <span>AI &amp; Cybersecurity Focus</span>
                 </div>
             </div>
         </div>
@@ -1647,46 +1870,46 @@
         <h2 class="section-title">About Me</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>I'm a professional full stack developer and DevOps specialist with expertise in creating robust, scalable digital solutions. My approach combines technical excellence with strategic thinking to deliver exceptional results.</p>
-                <p>With experience spanning modern web technologies, cloud infrastructure, and automation pipelines, I build systems that are not only functional but also maintainable and future-proof.</p>
-                <p>I believe in continuous learning and staying at the forefront of technology trends to deliver the best possible solutions for complex challenges.</p>
+                <p>I am a computer engineering student at the National School of Engineers of Carthage, specializing in Generative AI and cybersecurity. My work centers on developing AI-driven security systems and agentic tools for real-world threat classification and workflow automation.</p>
+                <p>Alongside my AI work, I bring practical network engineering experience across Cisco routers and switches, MPLS infrastructure, and secure VPN deployments, grounded in a BSc in Networks &amp; Computer Systems from the Higher Institute of Computer Science of Le Kef (Highest Honors).</p>
+                <p>I collaborate closely with research and engineering teams to turn concepts into reliable, deployable solutions—from fine-tuned LLM pipelines to automated security workflows. Languages: Arabic (native), English (C1), and French (B2).</p>
 
                 <!-- Statistics -->
                 <div class="stats-container">
                     <div class="stat-item">
-                        <div class="stat-number" data-target="50">0</div>
-                        <div class="stat-label">Projects Completed</div>
+                        <div class="stat-number" data-target="4">0</div>
+                        <div class="stat-label">Internships</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number" data-target="5">0</div>
-                        <div class="stat-label">Years Experience</div>
+                        <div class="stat-number" data-target="92" data-suffix="%">0%</div>
+                        <div class="stat-label">Threat Detection Accuracy</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number" data-target="15">0</div>
-                        <div class="stat-label">Technologies</div>
+                        <div class="stat-number" data-target="40" data-suffix="%">0%</div>
+                        <div class="stat-label">Analysis Time Saved</div>
                     </div>
                 </div>
             </div>
             <div class="skills-container">
                 <div class="skill-item">
-                    <div class="skill-icon"><i class="fas fa-bolt"></i></div>
-                    <h3>Frontend</h3>
-                    <p>React, Vue, Angular</p>
+                    <div class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                    <h3>AI &amp; ML</h3>
+                    <p>PyTorch, TensorFlow, HuggingFace</p>
                 </div>
                 <div class="skill-item">
-                    <div class="skill-icon"><i class="fas fa-cogs"></i></div>
-                    <h3>Backend</h3>
-                    <p>Node.js, Python, Java</p>
+                    <div class="skill-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                    <h3>Agentic &amp; MLOps</h3>
+                    <p>LangChain, MLflow</p>
                 </div>
                 <div class="skill-item">
-                    <div class="skill-icon"><i class="fas fa-cloud"></i></div>
-                    <h3>Cloud</h3>
-                    <p>AWS, Azure, GCP</p>
+                    <div class="skill-icon"><i class="fas fa-cloud" aria-hidden="true"></i></div>
+                    <h3>DevOps &amp; Cloud</h3>
+                    <p>Docker, Kubernetes, AWS/GCP</p>
                 </div>
                 <div class="skill-item">
-                    <div class="skill-icon"><i class="fas fa-rocket"></i></div>
-                    <h3>DevOps</h3>
-                    <p>Docker, Kubernetes, CI/CD</p>
+                    <div class="skill-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                    <h3>Networks &amp; Security</h3>
+                    <p>Cisco, MPLS/BGP, VPN, IDS/IPS</p>
                 </div>
             </div>
         </div>
@@ -1696,236 +1919,128 @@
     <section id="projects" class="projects-section">
         <h2 class="section-title">Featured Projects</h2>
         <div class="project-tabs">
-            <button class="project-tab active" data-category="all">All Projects</button>
-            <button class="project-tab" data-category="web">Web Development</button>
-            <button class="project-tab" data-category="devops">DevOps & Cloud</button>
-            <button class="project-tab" data-category="enterprise">Enterprise Solutions</button>
+            <button type="button" class="project-tab active" data-category="all">All Projects</button>
+            <button type="button" class="project-tab" data-category="ai">AI &amp; Security</button>
         </div>
         <div class="projects-container">
-            <div class="project-grid">
-                <!-- Project 1 - Web Development -->
-                <div class="project-card" data-category="web">
+            <div class="project-grid" id="featured-projects-grid">
+                <!-- Project 1 - AI & Security -->
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
-                        <i class="fas fa-chart-line"></i>
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
                     </div>
                     <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">Enterprise Dashboard</h3>
-                        <p class="project-description">A comprehensive admin dashboard with real-time analytics and reporting capabilities for enterprise clients. Features interactive charts, user management, and customizable widgets.</p>
+                        <span class="project-status status-completed">Completed</span>
+                        <h3 class="project-title">LLM-based Network Anomaly Detection</h3>
+                        <p class="project-description">Fine-tuned Llama 2 on the CIC-IDS2017 dataset for network threat classification.</p>
                         <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">GraphQL</span>
-                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">Llama 2</span>
+                            <span class="tech-tag">HuggingFace</span>
                         </div>
                         <div class="project-features">
                             <h4>Key Features:</h4>
                             <ul class="feature-list">
-                                <li>Real-time data visualization</li>
-                                <li>Role-based access control</li>
-                                <li>Customizable dashboard layouts</li>
-                                <li>Export functionality</li>
+                                <li>92% accuracy, 15% above the baseline</li>
+                                <li>Data pipeline cutting preprocessing time by 30%</li>
+                                <li>Scalable LLM pipeline</li>
                             </ul>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link"><i class="fas fa-code"></i> Case Study</a>
+                            <a href="https://github.com/mohameddhiaabidi3301/llm-network-anomaly-detection" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2 - DevOps & Cloud -->
-                <div class="project-card" data-category="devops">
+                <!-- Project 2 - AI & Security -->
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
-                        <i class="fas fa-cloud"></i>
+                        <i class="fas fa-robot" aria-hidden="true"></i>
                     </div>
                     <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">Cloud Infrastructure</h3>
-                        <p class="project-description">Automated cloud infrastructure deployment with Terraform and Kubernetes for scalable applications. Includes monitoring, logging, and auto-scaling capabilities.</p>
+                        <span class="project-status status-completed">Completed</span>
+                        <h3 class="project-title">Automated Security Analysis Agent</h3>
+                        <p class="project-description">An agentic system that automates security analysis by combining Shodan and VirusTotal data.</p>
                         <div class="project-tech">
-                            <span class="tech-tag">AWS</span>
-                            <span class="tech-tag">Terraform</span>
-                            <span class="tech-tag">Kubernetes</span>
-                            <span class="tech-tag">Prometheus</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">Shodan API</span>
+                            <span class="tech-tag">VirusTotal API</span>
                         </div>
                         <div class="project-features">
                             <h4>Key Features:</h4>
                             <ul class="feature-list">
-                                <li>Infrastructure as Code</li>
-                                <li>Auto-scaling clusters</li>
-                                <li>Centralized logging</li>
-                                <li>Cost optimization</li>
+                                <li>40% less manual analysis time</li>
+                                <li>Automated threat enrichment</li>
+                                <li>API integrations</li>
                             </ul>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Architecture</a>
-                            <a href="#" class="project-link"><i class="fas fa-book"></i> Documentation</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 - Enterprise Solutions -->
-                <div class="project-card" data-category="enterprise">
-                    <div class="project-image">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">Financial Platform</h3>
-                        <p class="project-description">Secure financial transaction platform with real-time processing and advanced security features. Built for high availability and regulatory compliance.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Java</span>
-                            <span class="tech-tag">Spring Boot</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Redis</span>
-                        </div>
-                        <div class="project-features">
-                            <h4>Key Features:</h4>
-                            <ul class="feature-list">
-                                <li>End-to-end encryption</li>
-                                <li>Real-time transaction processing</li>
-                                <li>Audit logging</li>
-                                <li>Multi-factor authentication</li>
-                            </ul>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Overview</a>
-                            <a href="#" class="project-link"><i class="fas fa-shield-alt"></i> Security</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 - Web Development -->
-                <div class="project-card" data-category="web">
-                    <div class="project-image">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">E-commerce Platform</h3>
-                        <p class="project-description">Full-featured e-commerce solution with payment integration, inventory management, and analytics. Mobile-first design with progressive web app capabilities.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Vue.js</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Stripe API</span>
-                        </div>
-                        <div class="project-features">
-                            <h4>Key Features:</h4>
-                            <ul class="feature-list">
-                                <li>Progressive Web App</li>
-                                <li>Payment gateway integration</li>
-                                <li>Inventory management</li>
-                                <li>Customer analytics</li>
-                            </ul>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5 - Enterprise Solutions -->
-                <div class="project-card" data-category="enterprise">
-                    <div class="project-image">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">HR Management System</h3>
-                        <p class="project-description">Comprehensive HR platform for employee management, payroll processing, and performance tracking. Integrates with existing enterprise systems.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Angular</span>
-                            <span class="tech-tag">Spring Boot</span>
-                            <span class="tech-tag">Oracle DB</span>
-                            <span class="tech-tag">Microservices</span>
-                        </div>
-                        <div class="project-features">
-                            <h4>Key Features:</h4>
-                            <ul class="feature-list">
-                                <li>Employee self-service portal</li>
-                                <li>Automated payroll processing</li>
-                                <li>Performance review system</li>
-                                <li>Integration with legacy systems</li>
-                            </ul>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Overview</a>
-                            <a href="#" class="project-link"><i class="fas fa-book"></i> Documentation</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 6 - DevOps & Cloud -->
-                <div class="project-card" data-category="devops">
-                    <div class="project-image">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-status status-inprogress">In Progress</span>
-                        <h3 class="project-title">CI/CD Pipeline</h3>
-                        <p class="project-description">Automated CI/CD pipeline for microservices architecture with comprehensive testing, security scanning, and deployment automation.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Jenkins</span>
-                            <span class="tech-tag">Docker</span>
-                            <span class="tech-tag">Kubernetes</span>
-                            <span class="tech-tag">SonarQube</span>
-                        </div>
-                        <div class="project-features">
-                            <h4>Key Features:</h4>
-                            <ul class="feature-list">
-                                <li>Automated testing suite</li>
-                                <li>Security vulnerability scanning</li>
-                                <li>Blue-green deployments</li>
-                                <li>Rollback capabilities</li>
-                            </ul>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Architecture</a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://github.com/mohameddhiaabidi3301/security-analysis-agent" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Latest on GitHub -->
+            <div class="github-repos-block">
+                <h3 class="github-repos-heading">Latest on GitHub</h3>
+                <p class="github-repos-status" id="github-repos-status">Loading latest repositories from GitHub...</p>
+                <div class="project-grid" id="github-repos-grid"></div>
+            </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials">
-        <h2 class="section-title">Testimonials</h2>
-        <div class="testimonials-container">
-            <div class="testimonial-slider">
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Working with ABIDI was an absolute pleasure. Their technical expertise and attention to detail resulted in a product that exceeded our expectations."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">JD</div>
-                        <div class="author-info">
-                            <h4>John Doe</h4>
-                            <p>CTO, Tech Solutions Inc.</p>
-                        </div>
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-container">
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3 class="experience-role">AI Systems Intern</h3>
+                        <span class="experience-period">Apr - Jul 2026</span>
                     </div>
+                    <div class="experience-company">RE/MAX Malta</div>
                 </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"The DevOps implementation by ABIDI transformed our deployment process, reducing our release cycles from weeks to days."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SJ</div>
-                        <div class="author-info">
-                            <h4>Sarah Johnson</h4>
-                            <p>Lead Developer, InnovateCo</p>
-                        </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3 class="experience-role">Software Development Intern</h3>
+                        <span class="experience-period">Jul - Aug 2025</span>
                     </div>
+                    <div class="experience-company">Tunisie Telecom</div>
+                    <ul class="experience-details">
+                        <li>Developed AI-integrated applications with +20% API performance improvement</li>
+                        <li>Designed an MLOps pipeline for model deployment</li>
+                        <li>Collaborated on scalable infrastructure design</li>
+                    </ul>
                 </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"ABIDI's full-stack development skills are exceptional. They delivered a complex project on time and within budget."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">MB</div>
-                        <div class="author-info">
-                            <h4>Michael Brown</h4>
-                            <p>Product Manager, GlobalTech</p>
-                        </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3 class="experience-role">Networks &amp; Systems Intern</h3>
+                        <span class="experience-period">Mar - Jun 2024</span>
                     </div>
+                    <div class="experience-company">Prologic Tunisia</div>
+                    <ul class="experience-details">
+                        <li>Managed Cisco network infrastructure across 3 sites</li>
+                        <li>Implemented automated monitoring and security solutions, cutting incident response time by 35%</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <h3 class="experience-role">Network Security Intern</h3>
+                        <span class="experience-period">Feb - Mar 2023</span>
+                    </div>
+                    <div class="experience-company">CRDA Jendouba</div>
+                    <ul class="experience-details">
+                        <li>Deployed MPLS infrastructure for 4 sites</li>
+                        <li>Configured 20+ Cisco routers and switches</li>
+                        <li>Established secure VPN connections for remote branches with 40% network reliability improvement and zero configuration errors</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -1935,7 +2050,7 @@
     <section id="contact">
         <h2 class="section-title">Contact</h2>
         <div class="contact-container">
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" novalidate>
                 <div class="form-group">
                     <label for="name" class="form-label">Name</label>
                     <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required>
@@ -1951,7 +2066,7 @@
                 <button type="submit" class="submit-btn" id="send-btn">
                     Send Message
                 </button>
-                <div class="form-message" id="status"></div>
+                <div class="form-message" id="status" role="status" aria-live="polite"></div>
             </form>
         </div>
     </section>
@@ -1960,12 +2075,12 @@
     <footer>
         <div class="footer-content">
             <div class="social-links">
-                <a href="https://x.com/AbidiDhia2002" class="social-link"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.linkedin.com/in/mohamed-dhia-abidi/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/mohameddhiaabidi3301" class="social-link"><i class="fab fa-github"></i></a>
-                <a href="https://www.instagram.com/dhiaab1?igsh=NXh1bmQ2cTNxMHBn" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/AbidiDhia2002" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/mohamed-dhia-abidi/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://github.com/mohameddhiaabidi3301" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/dhiaab1?igsh=NXh1bmQ2cTNxMHBn" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
             </div>
-            <p class="copyright">© 2025 ABIDI MOHAMED DHIA AL ISLEM. All rights reserved.</p>
+            <p class="copyright">© 2026 ABIDI MOHAMED DHIA AL ISLEM. All rights reserved.</p>
         </div>
     </footer>
 
@@ -1973,63 +2088,91 @@
     <div class="terminal-container">
         <div class="terminal-header">
             <div class="terminal-title">Terminal</div>
-            <button class="terminal-close">×</button>
+            <button type="button" class="terminal-close" aria-label="Close terminal">×</button>
         </div>
         <div class="terminal-body">
             <div class="terminal-output">
-                <p>> Welcome to ABIDI MOHAMED DHIA AL ISLEM terminal</p>
-                <p>> Type 'help' for available commands</p>
-                <p>> </p>
+                <p>&gt; Welcome to ABIDI MOHAMED DHIA AL ISLEM terminal</p>
+                <p>&gt; Type 'help' for available commands</p>
+                <p>&gt; </p>
             </div>
             <div class="terminal-input-line">
-                <span class="terminal-prompt">></span>
-                <input type="text" class="terminal-input" autofocus>
+                <span class="terminal-prompt">&gt;</span>
+                <input type="text" class="terminal-input" aria-label="Terminal command input">
             </div>
         </div>
     </div>
 
     <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Theme toggle functionality with localStorage persistence
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            document.body.classList.toggle('light-theme', isLight);
+            themeIcon.classList.toggle('fa-sun', isLight);
+            themeIcon.classList.toggle('fa-moon', !isLight);
+            themeToggle.setAttribute('aria-pressed', String(isLight));
+        }
+
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+        themeToggle.addEventListener('click', function() {
+            const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+            applyTheme(nextTheme);
+            localStorage.setItem('portfolio-theme', nextTheme);
+        });
+
         // Skills Modal Functionality
         const skillsModal = document.getElementById('skills-modal');
         const skillsNavLink = document.getElementById('skills-nav-link');
         const skillsModalClose = document.getElementById('skills-modal-close');
 
-        // Open skills modal
-        skillsNavLink.addEventListener('click', function() {
+        function openSkillsModal(e) {
+            if (e) e.preventDefault();
             skillsModal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        });
+            document.body.style.overflow = 'hidden';
+            skillsModalClose.focus();
+        }
 
-        // Close skills modal
-        skillsModalClose.addEventListener('click', function() {
+        function closeSkillsModal() {
             skillsModal.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Re-enable scrolling
-        });
+            document.body.style.overflow = 'auto';
+        }
 
-        // Close modal when clicking outside content
+        skillsNavLink.addEventListener('click', openSkillsModal);
+        skillsModalClose.addEventListener('click', closeSkillsModal);
+
         skillsModal.addEventListener('click', function(e) {
             if (e.target === skillsModal) {
-                skillsModal.classList.remove('active');
-                document.body.style.overflow = 'auto';
+                closeSkillsModal();
             }
         });
 
-        // Close modal with Escape key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && skillsModal.classList.contains('active')) {
-                skillsModal.classList.remove('active');
-                document.body.style.overflow = 'auto';
+                closeSkillsModal();
             }
         });
 
-        // Loading Screen
+        // Loading Screen (~1 second)
         document.addEventListener('DOMContentLoaded', function() {
             const loadingScreen = document.getElementById('loading-screen');
             const loadingProgress = document.getElementById('loading-progress');
-            
+
+            if (prefersReducedMotion) {
+                loadingProgress.style.width = '100%';
+                loadingScreen.style.display = 'none';
+                return;
+            }
+
             let progress = 0;
             const interval = setInterval(() => {
-                progress += Math.random() * 15;
+                progress += 25;
                 if (progress >= 100) {
                     progress = 100;
                     clearInterval(interval);
@@ -2037,95 +2180,94 @@
                         loadingScreen.style.opacity = '0';
                         setTimeout(() => {
                             loadingScreen.style.display = 'none';
-                        }, 500);
-                    }, 500);
+                        }, 300);
+                    }, 150);
                 }
                 loadingProgress.style.width = `${progress}%`;
-            }, 200);
+            }, 140);
         });
 
         // Three.js Background
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({
-            canvas: document.getElementById('background-canvas'),
-            alpha: true
-        });
+        if (typeof THREE !== 'undefined') {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({
+                canvas: document.getElementById('background-canvas'),
+                alpha: true
+            });
 
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-        // Create particles
-        const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 1500;
-
-        const posArray = new Float32Array(particlesCount * 3);
-        for(let i = 0; i < particlesCount * 3; i++) {
-            posArray[i] = (Math.random() - 0.5) * 10;
-        }
-
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-        // Particles material
-        const particlesMaterial = new THREE.PointsMaterial({
-            size: 0.005,
-            color: new THREE.Color(0x0066cc),
-            transparent: true,
-            opacity: 0.6
-        });
-
-        // Particles mesh
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
-
-        camera.position.z = 2;
-
-        // Animation
-        function animate() {
-            requestAnimationFrame(animate);
-
-            particlesMesh.rotation.x += 0.0003;
-            particlesMesh.rotation.y += 0.0005;
-
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-        // Handle resize
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+
+            const posArray = new Float32Array(particlesCount * 3);
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.005,
+                color: new THREE.Color(0x0066cc),
+                transparent: true,
+                opacity: 0.6
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            camera.position.z = 2;
+
+            function animate() {
+                if (prefersReducedMotion) {
+                    renderer.render(scene, camera);
+                    return;
+                }
+                requestAnimationFrame(animate);
+                particlesMesh.rotation.x += 0.0003;
+                particlesMesh.rotation.y += 0.0005;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                if (prefersReducedMotion) {
+                    renderer.render(scene, camera);
+                }
+            });
+        }
 
         // Body Particles
         function createBodyParticles() {
+            if (prefersReducedMotion) return;
             const particlesContainer = document.getElementById('body-particles');
             const particlesCount = 15;
-            
+
             for (let i = 0; i < particlesCount; i++) {
                 const particle = document.createElement('div');
                 particle.classList.add('body-particle');
-                
-                // Random position around the body
+
                 const angle = Math.random() * Math.PI * 2;
                 const distance = 120 + Math.random() * 80;
                 const x = Math.cos(angle) * distance;
                 const y = Math.sin(angle) * distance;
-                
+
                 particle.style.left = `calc(50% + ${x}px)`;
                 particle.style.top = `calc(50% + ${y}px)`;
-                
-                // Random animation delay and duration
                 particle.style.animationDelay = `${Math.random() * 5}s`;
                 particle.style.animationDuration = `${8 + Math.random() * 4}s`;
-                
+
                 particlesContainer.appendChild(particle);
             }
         }
 
-        // Initialize body particles
         createBodyParticles();
 
         // Navigation toggle
@@ -2140,19 +2282,17 @@
             });
         });
 
-        // Project tabs
+        // Project tabs (scoped to featured projects)
         const projectTabs = document.querySelectorAll('.project-tab');
-        const projectCards = document.querySelectorAll('.project-card');
+        const projectCards = document.querySelectorAll('#featured-projects-grid .project-card');
 
         projectTabs.forEach(tab => {
             tab.addEventListener('click', function() {
-                // Remove active class from all tabs
                 projectTabs.forEach(t => t.classList.remove('active'));
-                // Add active class to clicked tab
                 this.classList.add('active');
-                
+
                 const category = this.getAttribute('data-category');
-                
+
                 projectCards.forEach(card => {
                     if (category === 'all' || card.getAttribute('data-category') === category) {
                         card.style.display = 'block';
@@ -2163,16 +2303,96 @@
             });
         });
 
+        // Fetch Latest GitHub Repositories (using textContent only)
+        async function loadGitHubRepos() {
+            const statusEl = document.getElementById('github-repos-status');
+            const gridEl = document.getElementById('github-repos-grid');
+            const apiUrl = 'https://api.github.com/users/mohameddhiaabidi3301/repos?sort=updated&per_page=6';
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`GitHub API returned ${response.status}`);
+                }
+
+                const repos = await response.json();
+                const ownRepos = Array.isArray(repos) ? repos.filter(repo => !repo.fork) : [];
+
+                if (ownRepos.length === 0) {
+                    statusEl.textContent = 'No public non-fork repositories found.';
+                    return;
+                }
+
+                statusEl.style.display = 'none';
+                gridEl.textContent = '';
+
+                ownRepos.forEach(repo => {
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+
+                    const content = document.createElement('div');
+                    content.className = 'project-content';
+
+                    const title = document.createElement('h3');
+                    title.className = 'project-title';
+                    title.textContent = repo.name || 'Untitled Repository';
+                    content.appendChild(title);
+
+                    const description = document.createElement('p');
+                    description.className = 'project-description';
+                    description.textContent = repo.description || 'No description provided.';
+                    content.appendChild(description);
+
+                    if (repo.language) {
+                        const techWrap = document.createElement('div');
+                        techWrap.className = 'project-tech';
+                        const langTag = document.createElement('span');
+                        langTag.className = 'tech-tag';
+                        langTag.textContent = repo.language;
+                        techWrap.appendChild(langTag);
+                        content.appendChild(techWrap);
+                    }
+
+                    const linksWrap = document.createElement('div');
+                    linksWrap.className = 'project-links';
+
+                    const repoLink = document.createElement('a');
+                    repoLink.className = 'project-link';
+                    repoLink.href = repo.html_url;
+                    repoLink.target = '_blank';
+                    repoLink.rel = 'noopener noreferrer';
+
+                    const icon = document.createElement('i');
+                    icon.className = 'fab fa-github';
+                    icon.setAttribute('aria-hidden', 'true');
+                    repoLink.appendChild(icon);
+                    repoLink.appendChild(document.createTextNode(' View Repository'));
+
+                    linksWrap.appendChild(repoLink);
+                    content.appendChild(linksWrap);
+                    card.appendChild(content);
+                    gridEl.appendChild(card);
+                });
+            } catch (error) {
+                statusEl.className = 'github-repos-status error';
+                statusEl.textContent = 'Unable to load GitHub repositories right now. Visit github.com/mohameddhiaabidi3301 to view all repositories.';
+            }
+        }
+
+        loadGitHubRepos();
+
         // Terminal functionality
         const terminalContainer = document.querySelector('.terminal-container');
         const terminalClose = document.querySelector('.terminal-close');
         const terminalInput = document.querySelector('.terminal-input');
         const terminalOutput = document.querySelector('.terminal-output');
 
-        // Show terminal on page load
-        setTimeout(() => {
-            terminalContainer.style.display = 'flex';
-        }, 3000);
+        // Auto-open terminal only on desktop/tablet (>= 768px)
+        if (window.innerWidth >= 768) {
+            setTimeout(() => {
+                terminalContainer.style.display = 'flex';
+            }, 3000);
+        }
 
         terminalClose.addEventListener('click', function() {
             terminalContainer.style.display = 'none';
@@ -2182,88 +2402,115 @@
             if (e.key === 'Enter') {
                 const command = this.value.trim();
                 this.value = '';
-                
-                // Add command to output
+
                 const commandElement = document.createElement('p');
-                commandElement.innerHTML = `> ${command}`;
+                commandElement.textContent = `> ${command}`;
                 terminalOutput.appendChild(commandElement);
-                
-                // Process command
+
                 processCommand(command);
-                
-                // Scroll to bottom
+
                 terminalOutput.parentElement.scrollTop = terminalOutput.parentElement.scrollHeight;
             }
         });
 
         function processCommand(command) {
             let output = '';
-            
-            switch(command.toLowerCase()) {
+
+            switch (command.toLowerCase()) {
                 case 'help':
-                    output = 'Available commands: about, projects, skills, contact, clear';
+                    output = 'Available commands: about, projects, skills, experience, contact, clear';
                     break;
                 case 'about':
-                    output = 'I am ABIDI MOHAMED DHIA AL ISLEM, a professional full stack developer and DevOps specialist.';
+                    output = 'ABIDI MOHAMED DHIA AL ISLEM — Computer engineering student at ENICarthage specializing in Generative AI, cybersecurity, agentic tools, and network engineering. Languages: Arabic (native), English (C1), French (B2).';
                     break;
                 case 'projects':
-                    output = 'Check out my professional projects in the projects section.';
+                    output = '1. LLM-based Network Anomaly Detection (Llama 2, CIC-IDS2017, 92% accuracy) | 2. Automated Security Analysis Agent (LangChain, Shodan & VirusTotal, -40% manual analysis time).';
                     break;
                 case 'skills':
-                    output = 'Frontend: React, Vue, Angular | Backend: Node.js, Python, Java | Cloud: AWS, Azure, GCP | DevOps: Docker, Kubernetes, Terraform';
+                    output = 'AI & ML: Python, PyTorch, TensorFlow, Scikit-learn, HuggingFace | Agentic & MLOps: LangChain, MLflow | DevOps & Cloud: Docker, Kubernetes, Git & CI/CD, AWS/GCP, Linux & Bash | Development: Node.js, JavaScript, REST APIs, SQL/NoSQL | Networks & Security: Cisco CCNA, MPLS/BGP, VPN & Firewalls, IDS/IPS.';
+                    break;
+                case 'experience':
+                    output = 'AI Systems Intern @ RE/MAX Malta (Apr-Jul 2026) | Software Development Intern @ Tunisie Telecom (Jul-Aug 2025, +20% API performance, MLOps) | Networks & Systems Intern @ Prologic Tunisia (Mar-Jun 2024, Cisco across 3 sites, -35% incident response) | Network Security Intern @ CRDA Jendouba (Feb-Mar 2023, MPLS 4 sites, 20+ Cisco devices, VPN).';
                     break;
                 case 'contact':
                     output = 'Reach me through the contact form or at mohameddhiaislamabidi@gmail.com';
                     break;
                 case 'clear':
-                    terminalOutput.innerHTML = '';
+                    terminalOutput.textContent = '';
                     return;
                 default:
                     output = `Command not found: ${command}. Type 'help' for available commands.`;
             }
-            
+
             const outputElement = document.createElement('p');
             outputElement.textContent = output;
             terminalOutput.appendChild(outputElement);
         }
 
-        // EmailJS Contact Form Submission
-        document.getElementById("contact-form").addEventListener("submit", function(e) {
+        // EmailJS Contact Form Submission with Validation
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const status = document.getElementById("status");
-            const button = document.getElementById("send-btn");
+            const nameField = this.name;
+            const emailField = this.email;
+            const messageField = this.message;
+            const name = nameField.value.trim();
+            const email = emailField.value.trim();
+            const message = messageField.value.trim();
+            const status = document.getElementById('status');
+            const button = document.getElementById('send-btn');
 
-            status.innerHTML = "Sending...";
-            status.className = "form-message";
-            status.style.display = "block";
+            if (!name || !email || !message) {
+                status.textContent = 'Please fill in all fields (Name, Email, and Message).';
+                status.className = 'form-message error';
+                if (!name) {
+                    nameField.focus();
+                } else if (!email) {
+                    emailField.focus();
+                } else {
+                    messageField.focus();
+                }
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                status.textContent = 'Please enter a valid email address.';
+                status.className = 'form-message error';
+                emailField.focus();
+                return;
+            }
+
+            status.textContent = 'Sending...';
+            status.className = 'form-message';
+            status.style.display = 'block';
             button.disabled = true;
 
-            emailjs.send("service_h0ci5ph", "template_14pbe6z", {
-                from_name: this.name.value,
-                from_email: this.email.value,
-                message: this.message.value,
+            emailjs.send('service_h0ci5ph', 'template_14pbe6z', {
+                from_name: name,
+                from_email: email,
+                message: message,
                 time: new Date().toLocaleString()
-            }, "i3dKA_Pt424zz0YME")
-
+            }, 'i3dKA_Pt424zz0YME')
             .then(() => {
-                status.innerHTML = "Message sent successfully!";
-                status.className = "form-message success";
+                status.textContent = 'Message sent successfully! Thank you for reaching out.';
+                status.className = 'form-message success';
                 button.disabled = false;
                 this.reset();
+                alert('Message sent successfully! Thank you for reaching out.');
             })
             .catch((error) => {
-                status.innerHTML = "Failed to send message. Please try again or contact me directly at mohameddhiaislamabidi@gmail.com";
-                status.className = "form-message error";
+                status.textContent = 'Failed to send message. Please try again or contact me directly at mohameddhiaislamabidi@gmail.com';
+                status.className = 'form-message error';
                 button.disabled = false;
-                console.log("EmailJS Error:", error);
+                console.log('EmailJS Error:', error);
             });
         });
 
         // Close terminal when clicking outside on mobile
         document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 767 && 
-                !terminalContainer.contains(e.target) && 
+            if (window.innerWidth <= 767 &&
+                !terminalContainer.contains(e.target) &&
                 e.target !== document.querySelector('.nav-toggle')) {
                 terminalContainer.style.display = 'none';
             }
@@ -2271,7 +2518,7 @@
 
         // Back to Top Button
         const backToTopButton = document.getElementById('back-to-top');
-        
+
         window.addEventListener('scroll', function() {
             if (window.pageYOffset > 300) {
                 backToTopButton.classList.add('visible');
@@ -2279,17 +2526,17 @@
                 backToTopButton.classList.remove('visible');
             }
         });
-        
+
         backToTopButton.addEventListener('click', function() {
             window.scrollTo({
                 top: 0,
-                behavior: 'smooth'
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
         });
 
         // Navbar scroll effect
         const navbar = document.getElementById('navbar');
-        
+
         window.addEventListener('scroll', function() {
             if (window.pageYOffset > 50) {
                 navbar.classList.add('scrolled');
@@ -2298,143 +2545,106 @@
             }
         });
 
-        // Animated statistics
+        // Animated statistics with suffix support
         const statNumbers = document.querySelectorAll('.stat-number');
-        
+        let statsAnimated = false;
+
         function animateStats() {
+            if (statsAnimated) return;
+            statsAnimated = true;
+
             statNumbers.forEach(stat => {
-                const target = parseInt(stat.getAttribute('data-target'));
-                const increment = target / 100;
+                const target = parseInt(stat.getAttribute('data-target'), 10);
+                const suffix = stat.getAttribute('data-suffix') || '';
+
+                if (prefersReducedMotion) {
+                    stat.textContent = `${target}${suffix}`;
+                    return;
+                }
+
+                const increment = Math.max(target / 50, 0.2);
                 let current = 0;
-                
+
                 const timer = setInterval(() => {
                     current += increment;
                     if (current >= target) {
                         current = target;
                         clearInterval(timer);
                     }
-                    stat.textContent = Math.floor(current);
+                    stat.textContent = `${Math.floor(current)}${suffix}`;
                 }, 20);
             });
         }
-        
-        // Initialize GSAP animations
-        gsap.registerPlugin(ScrollTrigger);
-        
-        // Animate sections on scroll
-        gsap.utils.toArray('section').forEach(section => {
-            gsap.from(section, {
-                opacity: 0,
-                y: 50,
-                duration: 1,
-                scrollTrigger: {
-                    trigger: section,
-                    start: 'top 80%',
-                    end: 'bottom 20%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
-        });
-        
-        // Animate project cards
-        gsap.utils.toArray('.project-card').forEach(card => {
-            gsap.from(card, {
-                opacity: 0,
-                y: 30,
-                duration: 0.8,
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
-        });
-        
-        // Animate skill items
-        gsap.utils.toArray('.skill-item').forEach(skill => {
-            gsap.from(skill, {
-                opacity: 0,
-                scale: 0.8,
-                duration: 0.6,
-                scrollTrigger: {
-                    trigger: skill,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
-        });
-        
-        // Initialize statistics animation when about section is in view
-        ScrollTrigger.create({
-            trigger: "#about",
-            start: "top 70%",
-            onEnter: animateStats
-        });
 
-        // Theme toggle functionality
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        
-        themeToggle.addEventListener('click', function() {
-            document.body.classList.toggle('light-theme');
-            
-            if (document.body.classList.contains('light-theme')) {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
+        // Initialize GSAP animations (respecting prefers-reduced-motion)
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+
+            if (prefersReducedMotion) {
+                animateStats();
             } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
+                gsap.utils.toArray('section').forEach(section => {
+                    gsap.from(section, {
+                        opacity: 0,
+                        y: 50,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 80%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+
+                gsap.utils.toArray('#featured-projects-grid .project-card').forEach(card => {
+                    gsap.from(card, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+
+                gsap.utils.toArray('.experience-card').forEach(card => {
+                    gsap.from(card, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+
+                gsap.utils.toArray('.skill-item').forEach(skill => {
+                    gsap.from(skill, {
+                        opacity: 0,
+                        scale: 0.8,
+                        duration: 0.6,
+                        scrollTrigger: {
+                            trigger: skill,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    });
+                });
+
+                ScrollTrigger.create({
+                    trigger: '#about',
+                    start: 'top 70%',
+                    onEnter: animateStats
+                });
             }
-        });
-
-        // Testimonial slider functionality
-        const testimonialSlider = document.querySelector('.testimonial-slider');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-
-        testimonialSlider.addEventListener('mousedown', (e) => {
-            isDown = true;
-            testimonialSlider.classList.add('active');
-            startX = e.pageX - testimonialSlider.offsetLeft;
-            scrollLeft = testimonialSlider.scrollLeft;
-        });
-
-        testimonialSlider.addEventListener('mouseleave', () => {
-            isDown = false;
-            testimonialSlider.classList.remove('active');
-        });
-
-        testimonialSlider.addEventListener('mouseup', () => {
-            isDown = false;
-            testimonialSlider.classList.remove('active');
-        });
-
-        testimonialSlider.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - testimonialSlider.offsetLeft;
-            const walk = (x - startX) * 2;
-            testimonialSlider.scrollLeft = scrollLeft - walk;
-        });
-
-        // Touch events for mobile
-        testimonialSlider.addEventListener('touchstart', (e) => {
-            isDown = true;
-            startX = e.touches[0].pageX - testimonialSlider.offsetLeft;
-            scrollLeft = testimonialSlider.scrollLeft;
-        });
-
-        testimonialSlider.addEventListener('touchend', () => {
-            isDown = false;
-        });
-
-        testimonialSlider.addEventListener('touchmove', (e) => {
-            if (!isDown) return;
-            const x = e.touches[0].pageX - testimonialSlider.offsetLeft;
-            const walk = (x - startX) * 2;
-            testimonialSlider.scrollLeft = scrollLeft - walk;
-        });
+        } else {
+            animateStats();
+        }
     </script>
 </body>
 </html>

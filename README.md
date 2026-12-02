@@ -1,21 +1,51 @@
-# AbidiMohamedDhiaAlIslem
+# Mohamed Dhia Al Islem Abidi — AI & Cybersecurity Portfolio
 
-## Project Description
-This is my personal website / portfolio where I showcase my projects and skills.  
-It is built using HTML, CSS & JavaScript.
+Personal portfolio website built for the Web Development Intern challenge, showcasing projects, experience, and technical skills across Generative AI, cybersecurity, agentic systems, MLOps, and network engineering.
 
-## Features
-- Responsive design
-- Projects showcase
-- Contact information
+## Live Demo
 
-## How to Use
-Open `index.html` in a browser to see the website.
+- **Live Website:** [https://mohameddhiaabidi3301.github.io/AbidiMohamedDhiaAlIslem/](https://mohameddhiaabidi3301.github.io/AbidiMohamedDhiaAlIslem/)
 
 ## Technologies Used
-- HTML
-- CSS
-- JavaScript
+
+- **HTML5** — Semantic structure and accessible landmarks
+- **CSS3** — Custom dark/light themes, responsive Grid/Flexbox layouts, animations, and `prefers-reduced-motion` support
+- **JavaScript (ES6+)** — Interactive tabs, skills modal, terminal widget, theme persistence, form validation, and async API fetching
+- **Three.js** — Interactive 3D particle background
+- **GSAP & ScrollTrigger** — Scroll-triggered section and card reveal animations
+- **EmailJS** — Client-side contact form delivery with validation and status feedback
+- **GitHub REST API** — Dynamic "Latest on GitHub" non-fork repository showcase
+
+## Features
+
+- Responsive layout tested across mobile (`375px`), tablet (`768px`), and desktop (`1280px`) viewports
+- Dark mode (default) and Light mode toggle with `localStorage` persistence
+- Interactive project category filter tabs (`All Projects`, `AI & Security`)
+- Dynamic **Latest on GitHub** repository feed with loading and error states
+- Dedicated **Experience** section highlighting internships (2023–2026)
+- Interactive **Technical Skills** modal and **Terminal** widget (`about`, `projects`, `skills`, `experience`, `contact`, `clear`)
+- Contact form with client-side validation, EmailJS integration, and success/error feedback
+- Accessibility support including keyboard focus indicators, descriptive `alt` attributes, and `prefers-reduced-motion` handling
+
+## Setup Instructions
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/mohameddhiaabidi3301/AbidiMohamedDhiaAlIslem.git
+   cd AbidiMohamedDhiaAlIslem
+   ```
+2. Open `index.html` directly in your browser, or serve the directory locally:
+   ```bash
+   npx serve .
+   ```
+
+## Screenshots
+
+<!-- Add desktop and mobile screenshots here once captured -->
+*Screenshots coming soon (desktop dark/light mode and mobile responsive views).*
 
 ## Author
-Mohamed Dhia Abidi
+
+**Mohamed Dhia Al Islem Abidi**
+- GitHub: [mohameddhiaabidi3301](https://github.com/mohameddhiaabidi3301)
+- LinkedIn: [mohamed-dhia-abidi](https://www.linkedin.com/in/mohamed-dhia-abidi/)
