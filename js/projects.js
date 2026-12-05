@@ -96,6 +96,91 @@
         return card;
     }
 
+    function resetCardAnimations(cards) {
+        if (!cards.length) return;
+
+        if (typeof ScrollTrigger !== 'undefined' && typeof ScrollTrigger.getAll === 'function') {
+            try {
+                const cardSet = new Set(cards);
+                ScrollTrigger.getAll().forEach(function (st) {
+                    if (st && cardSet.has(st.trigger)) {
+                        st.kill();
+                    }
+                });
+            } catch (err) {
+                // Ignore ScrollTrigger cleanup errors and fall back to inline style cleanup.
+            }
+        }
+
+        if (typeof gsap !== 'undefined') {
+            try {
+                gsap.killTweensOf(cards);
+                gsap.set(cards, { clearProps: 'opacity,transform,visibility' });
+            } catch (err) {
+                // Fall through to manual style reset below.
+            }
+        }
+
+        cards.forEach(function (card) {
+            card.style.opacity = '';
+            card.style.transform = '';
+            card.style.visibility = '';
+        });
+    }
+
+    function showFilteredCards(visibleCards, hiddenCards) {
+        resetCardAnimations(hiddenCards);
+        hiddenCards.forEach(function (card) {
+            card.style.display = 'none';
+        });
+
+        resetCardAnimations(visibleCards);
+        visibleCards.forEach(function (card) {
+            card.style.display = 'block';
+        });
+
+        const reducedMotion = typeof App.prefersReducedMotion === 'function' && App.prefersReducedMotion();
+
+        if (!reducedMotion && visibleCards.length > 0 && typeof gsap !== 'undefined') {
+            try {
+                gsap.fromTo(
+                    visibleCards,
+                    { opacity: 0, y: 20 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        stagger: 0.06,
+                        ease: 'power2.out',
+                        overwrite: 'auto',
+                        onComplete: function () {
+                            gsap.set(this.targets(), { opacity: 1, clearProps: 'transform,visibility' });
+                        },
+                        onInterrupt: function () {
+                            gsap.set(this.targets(), { opacity: 1, clearProps: 'transform,visibility' });
+                        }
+                    }
+                );
+            } catch (err) {
+                visibleCards.forEach(function (card) {
+                    card.style.opacity = '';
+                    card.style.transform = '';
+                    card.style.visibility = '';
+                });
+            }
+        }
+
+        if (typeof App.refreshScrollTrigger === 'function') {
+            App.refreshScrollTrigger();
+        } else if (typeof ScrollTrigger !== 'undefined' && typeof ScrollTrigger.refresh === 'function') {
+            try {
+                ScrollTrigger.refresh();
+            } catch (err) {
+                // Ignore ScrollTrigger refresh failure.
+            }
+        }
+    }
+
     App.initProjects = function () {
         const tabsContainer = document.getElementById('project-tabs');
         const gridEl = document.getElementById('featured-projects-grid');
@@ -130,10 +215,19 @@
                 button.classList.add('active');
 
                 const selected = button.getAttribute('data-category');
+                const visibleCards = [];
+                const hiddenCards = [];
+
                 projectCards.forEach(function (card) {
                     const matches = selected === 'all' || card.getAttribute('data-category') === selected;
-                    card.style.display = matches ? 'block' : 'none';
+                    if (matches) {
+                        visibleCards.push(card);
+                    } else {
+                        hiddenCards.push(card);
+                    }
                 });
+
+                showFilteredCards(visibleCards, hiddenCards);
             });
 
             tabsContainer.appendChild(button);

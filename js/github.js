@@ -84,6 +84,16 @@
         } catch (error) {
             statusEl.className = 'github-repos-status error';
             statusEl.textContent = 'Unable to load GitHub repositories right now. Visit github.com/mohameddhiaabidi3301 to view all repositories.';
+        } finally {
+            if (typeof App.refreshScrollTrigger === 'function') {
+                App.refreshScrollTrigger();
+            } else if (typeof ScrollTrigger !== 'undefined' && typeof ScrollTrigger.refresh === 'function') {
+                try {
+                    ScrollTrigger.refresh();
+                } catch (err) {
+                    // Ignore ScrollTrigger refresh failure.
+                }
+            }
         }
     };
 })(window.App = window.App || {});
