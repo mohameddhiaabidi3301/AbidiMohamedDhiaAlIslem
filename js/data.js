@@ -186,7 +186,7 @@
             projects: '1. LLM-based Network Anomaly Detection | 2. Automated Security Analysis Agent | 3. VentureAI \u2014 AI Pitch Deck Evaluator | 4. Weather App (Next.js + MongoDB) | 5. Sakan.tn | 6. JavaChess | 7. YE Quote Generator.',
             skills: 'AI & ML: Python, PyTorch, TensorFlow, Scikit-learn, HuggingFace | Agentic & MLOps: LangChain, MLflow | DevOps & Cloud: Docker, Kubernetes, Git & CI/CD, AWS/GCP, Linux & Bash | Development: Node.js, JavaScript, REST APIs, SQL/NoSQL | Networks & Security: Cisco CCNA, MPLS/BGP, VPN & Firewalls, IDS/IPS.',
             experience: 'Software Development Intern @ Tunisie Telecom (Jul-Aug 2025, +20% API performance, MLOps) | Networks & Systems Intern @ Prologic Tunisia (Mar-Jun 2024, Cisco across 3 sites, -35% incident response) | Network Security Intern @ CRDA Jendouba (Feb-Mar 2023, MPLS 4 sites, 20+ Cisco devices, VPN) | Communication Manager @ UniThink Club (2021-2023, AI & cybersecurity workshops, 500+ students).',
-            contact: 'Reach me through the contact form or via LinkedIn: https://www.linkedin.com/in/mohamed-dhia-abidi/'
+            contact: 'Reach me through the contact form or at mohameddhiaislamabidi@gmail.com'
         }
     };
 })(window.App = window.App || {});
