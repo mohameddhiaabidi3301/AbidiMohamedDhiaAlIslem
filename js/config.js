@@ -7,7 +7,6 @@
             serviceId: 'service_h0ci5ph',
             templateId: 'template_14pbe6z',
             publicKey: 'i3dKA_Pt424zz0YME',
-            fallbackEmail: 'mohameddhiaislamabidi@gmail.com'
         },
         github: {
             username: 'mohameddhiaabidi3301',
