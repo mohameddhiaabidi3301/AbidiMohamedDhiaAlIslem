@@ -45,7 +45,7 @@
             }
 
             if (typeof emailjs === 'undefined') {
-                status.textContent = 'Failed to send message. Please try again or reach out via LinkedIn.';
+                status.textContent = 'Failed to send message. Please try again or contact me directly at mohameddhiaislamabidi@gmail.com';
                 status.className = 'form-message error';
                 return;
             }
@@ -69,7 +69,7 @@
                     alert('Message sent successfully! Thank you for reaching out.');
                 })
                 .catch(function (error) {
-                    status.textContent = 'Failed to send message. Please try again or reach out via LinkedIn.';
+                    status.textContent = 'Failed to send message. Please try again or contact me directly at mohameddhiaislamabidi@gmail.com';
                     status.className = 'form-message error';
                     button.disabled = false;
                     console.log('EmailJS Error:', error);
